@@ -2,10 +2,12 @@
 
 A personal portfolio built with **React, Three.js (react-three-fiber), drei and Framer Motion**.
 
-The hero features **DevBot**, a 3D avatar built entirely in code (no model files):
-- follows your cursor with its head and eyes, blinks and waves
-- glows when hovered and does a backflip when clicked
-- floats on a hover platform with your tech stack orbiting around it
+The hero features a **stylised 3D character bust** (animated-film look) built entirely in code (no model files):
+- sculpted head, glossy eyes with detailed irises, realistic blinking and small eye movements
+- head turns toward your cursor and the eyes follow it
+- sculpted hair locks, round glasses, over-ear headphones with mint accents, hoodie with drawstrings and a `</>` logo
+- smiles and raises his eyebrows on hover; winks when clicked
+- soft studio lighting with a mint rim light, plus floating tech-stack chips around the portrait
 
 Other touches: typewriter role line, 3D tilt cards with a cursor glow, an animated career timeline, a tech marquee, a 3D "signal orb" in the contact section, a scroll progress bar, a responsive mobile menu, and reduced-motion support.
 
@@ -28,7 +30,7 @@ npm run preview    # serve the built site locally
 
 ## Edit your content
 
-All text lives in **`src/data.js`**: profile, roles, about, stats, skills, experience, projects, education and the tech labels orbiting the avatar.
+All text lives in **`src/data.js`**: profile, roles, about, stats, skills, experience, projects, education and the tech chips floating around the avatar.
 
 - To show your phone number in the Contact section, set `showPhone: true`.
 - Your resume PDF is in `public/Adi_Reddy_Jakkireddy_Resume.pdf`. Replace it with the same name to update the download.
@@ -37,7 +39,8 @@ All text lives in **`src/data.js`**: profile, roles, about, stats, skills, exper
 ## Customize the look
 
 - Colors and fonts: CSS variables at the top of `src/index.css`
-- Avatar colors and animation: `COLORS` and the `useFrame` loop in `src/components/Avatar.jsx`
+- Avatar look (skin tone, hair, eye color, hoodie, headphones, glasses on/off): the `LOOK` object at the top of `src/components/Avatar.jsx`
+- Avatar animation: the `useFrame` loop in the same file
 - Camera distance and lights: `src/components/AvatarCanvas.jsx`
 
 ## Deploy (free)
@@ -55,7 +58,7 @@ src/
   index.css              # theme & styles
   hooks.js               # typewriter, reduced-motion, mobile hooks
   components/
-    Avatar.jsx           # 3D DevBot (procedural geometry)
+    Avatar.jsx           # 3D developer avatar (procedural geometry)
     AvatarCanvas.jsx     # hero 3D scene: lights, sparkles, controls
     SignalOrb.jsx        # 3D orb in the contact section
     Hero, About, Skills, Experience, Projects, Education, Contact, Footer, Navbar

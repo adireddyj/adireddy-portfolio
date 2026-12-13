@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import { profile } from '../data.js'
+import { orbitTech, profile } from '../data.js'
 import { useTypewriter } from '../hooks.js'
 import Icon from './Icon.jsx'
 
@@ -86,11 +86,23 @@ export default function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.9, delay: 0.2 }}
       >
-        <div className="stage-halo" aria-hidden="true" />
-        <Suspense fallback={<div className="stage-loading mono">booting devbot…</div>}>
-          <AvatarCanvas />
-        </Suspense>
-        <p className="stage-hint mono">drag to rotate · click me</p>
+        <div className="stage-disc" aria-hidden="true">
+          <span className="stage-ring" />
+        </div>
+        <div className="stage-canvas">
+          <Suspense fallback={<div className="stage-loading mono">loading avatar…</div>}>
+            <AvatarCanvas />
+          </Suspense>
+        </div>
+        {orbitTech.slice(0, 6).map((t, i) => (
+          <span
+            key={t.label}
+            className={`float-chip mono chip-pos-${i}`}
+            style={{ '--c': t.color, animationDelay: `${i * -0.9}s` }}
+          >
+            <i /> {t.label}
+          </span>
+        ))}
       </motion.div>
 
       <a href="#about" className="scroll-cue" aria-label="Scroll to about">

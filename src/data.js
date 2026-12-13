@@ -11,7 +11,7 @@ export const profile = {
   showPhone: false, // set to true to show your phone number on the site
   linkedin: 'https://www.linkedin.com/in/adi-reddy-jakkireddy-b30a81163/',
   github: 'https://github.com/adireddyj',
-  resume: '/Adi_Reddy_Jakkireddy_Resume.pdf',
+  resume: import.meta.env.BASE_URL + 'Adi_Reddy_Jakkireddy_Resume.pdf',
   available: 'Open to remote roles & contracts',
   roles: [
     'Full-Stack Engineer',
